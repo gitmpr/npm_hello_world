@@ -45,5 +45,5 @@ runs:
         file: ${{ inputs.DOCKERFILE_PATH }}
         push: true
         tags: docker.io/${{ inputs.IMAGE }}:${{ inputs.TAG }}
-        build-args: |
-          GITHUB_TOKEN=${{ inputs.GITHUB_TOKEN }}
+        secrets: |
+          github_token=${{ inputs.GITHUB_TOKEN }}
