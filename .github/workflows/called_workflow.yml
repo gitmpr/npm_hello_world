@@ -19,9 +19,6 @@ on:
       DOCKERHUB_ACCESS_TOKEN:
         description: Docker Hub access token
         required: true
-      GITHUB_TOKEN:
-        description: GitHub token for package registry access
-        required: true
 
 jobs:
   build-and-push:
@@ -37,4 +34,4 @@ jobs:
           DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_ACCESS_TOKEN }}
           IMAGE: ${{ inputs.image }}
           TAG: ${{ inputs.tag }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
